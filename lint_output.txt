@@ -1,0 +1,58 @@
+
+> ivm-dashboard@0.0.0 lint
+> eslint .
+
+
+/Volumes/Ongoing Projects/IVM/server/index.js
+  14:21  error  'process' is not defined  no-undef
+  89:14  error  'process' is not defined  no-undef
+
+/Volumes/Ongoing Projects/IVM/src/components/dashboard/KPICard.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Volumes/Ongoing Projects/IVM/src/components/layout/MainLayout.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Volumes/Ongoing Projects/IVM/src/components/layout/Sidebar.jsx
+  17:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Volumes/Ongoing Projects/IVM/src/context/VulnerabilityContext.jsx
+  6:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Volumes/Ongoing Projects/IVM/src/pages/Dashboard.jsx
+   24:10   error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                 no-unused-vars
+   27:30   error  'mailTrackers' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  110:115  error  'hasData' is not defined                                                                      no-undef
+  111:117  error  'hasData' is not defined                                                                      no-undef
+  112:115  error  'hasData' is not defined                                                                      no-undef
+
+/Volumes/Ongoing Projects/IVM/src/pages/MetricsExport.jsx
+  37:19  error  'age' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Volumes/Ongoing Projects/IVM/src/pages/Settings.jsx
+    1:27   error  'useRef' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                        no-unused-vars
+   24:10   error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                        no-unused-vars
+   66:22   error  'err' is defined but never used                                                                                                      no-unused-vars
+  131:113  error  React Hook "useVulnerability" is called conditionally. React Hooks must be called in the exact same order in every component render  react-hooks/rules-of-hooks
+  135:113  error  React Hook "useVulnerability" is called conditionally. React Hooks must be called in the exact same order in every component render  react-hooks/rules-of-hooks
+
+/Volumes/Ongoing Projects/IVM/src/pages/VulnerabilityTable.jsx
+   26:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+  106:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  104 |     // Reset page when filters change
+  105 |     useEffect(() => {
+> 106 |         setCurrentPage(1);
+      |         ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  107 |     }, [searchTerm, apmIdFilter, ownerFilter, slaFilter, vulnStatusFilter, riskRatingFilter]);
+  108 |
+  109 |     const totalPages = Math.ceil(filteredData.length / itemsPerPage);  react-hooks/set-state-in-effect
+
+✖ 19 problems (19 errors, 0 warnings)
+
